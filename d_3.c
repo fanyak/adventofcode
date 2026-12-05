@@ -22,23 +22,28 @@ int main() {
   }
 
   while((nread = getline(&line, &len, stream)) != -1) {
-    LineIfo current = {NULL};
-    int count = 0;
+    LineIfo current = { calloc(len, sizeof *current.positions) };
+    if (current.positions == NULL) {
+      err(EXIT_FAILURE, "calloc");
+    }
+    // int count = 0;
     // fwrite(line, nread, 1, stdout); // line buffer content is overwritten on each iteration
     for (size_t i=0; line[i] != '\0'; i++) {
       if (line[i] == '#') {
-        count++;
-        int *p = realloc(current.positions, count*sizeof(int));
-        if (p == NULL) {
-          err(EXIT_FAILURE, "malloc");
-        }
-        current.positions = p; // move to the reallocated
-        current.positions[count-1]=i;
+        //count++;
+        // int *p = realloc(current.positions, count*sizeof(int));
+        // if (p == NULL) {
+        //   err(EXIT_FAILURE, "malloc");
+        // }
+        // current.positions = p; // move to the reallocated
+        // current.positions[count-1]=i;
+        current.positions[i]=1;
       }
+       printf("%d", current.positions[i]);
     }
-    for (int j = 0; j < count; j++) {
-      printf("%d ", current.positions[j]);
-    }
+    // for (int j = 0; j < count; j++) {
+    //   printf("%d ", current.positions[j]);
+    //}
     putchar('\n');
 
     free(current.positions); // must free
