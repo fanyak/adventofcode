@@ -49,11 +49,11 @@ function get_all_from_last_iteration(n: number, p:number) {
   }
   const index_of_appended_value_at_n = (p:number, n_:number=n) => 2*n_-p // index at the previous iteratation 
   const _p= index_of_appended_value_at_n(p)
-  if(_p < seed.length) {
+  if (_p < seed.length) {
     return seed[_p]
   }
   const [it, i] = matchIndexToIteration(_p)
-    return get_all_from_last_iteration(it, i) 
+  return get_all_from_last_iteration(it, i) 
  }
 
 function res(i:number) {
